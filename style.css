@@ -1,0 +1,831 @@
+@charset "UTF-8";
+
+/* ==========================================
+   🔤 オリジナルフォント「kazukiReiwa」の登録
+   ========================================== */
+@font-face {
+    font-family: 'kazukiReiwa-Regular';
+    src: url('fonts/kazukiReiwa-Regular.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* ==========================================
+   全文章・全要素へのフォント適用（強力版）
+   ========================================== */
+*, body, h1, h2, h3, h4, p, a, span, div {
+    font-family: 'kazukiReiwa-Regular', 'YuMincho', '游明朝', serif !important;
+}
+
+/* ==========================================
+   🎨 1. 基本設定（全体に関わるルール）
+   ========================================== */
+html {
+    scroll-behavior: smooth; /* 🎯 ページ移動をすべて「するする〜っ」と滑らかにする設定 */
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #ffeef2; /* 淡いピンク */
+    color: #4a3b32;            /* 優しいココアブラウン */
+    font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+    overflow-x: hidden;
+}
+
+.lp-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    text-align: center;
+    position: relative;        /* 🎯 お花との前後の重なりをハッキリさせるためのお守り */
+    z-index: 2; 
+}
+
+
+/* ==========================================
+   🧱 2. 各パーツのデザイン（上から順に配置）
+   ========================================== */
+
+/* --- タイトル画像 --- */
+.main-title img {
+    max-width: 90%;          
+    width: 600px;            
+    height: auto;
+    margin-bottom: 0;        /* 下の余白は0 */
+    display: block;          /* 目に見えない隙間を消す */
+    margin-left: auto;       
+    margin-right: auto;      
+}
+
+/* --- 文章・キャッチコピー --- */
+.lp-content p {
+    font-size: 18px;
+    line-height: 1.8;
+    margin: 24px 0;
+}
+
+.catch-copy {
+    margin-top: 0;           /* タイトルにピタッと近づける設定 */
+    font-size: 22px;
+    font-weight: bold;
+    color: #d15170;          /* キャッチコピーだけ少し濃いピンクに */
+}
+
+/* --- 🎯 1つ目のタイピング演出ボックス --- */
+.typing-box {
+    background-color: #ffffff;    /* 枠の中は白 */
+    border: 2px solid #fbc9d8;    /* 優しいピンク色の線 */
+    border-radius: 12px;          
+    padding: 40px 20px;           
+    margin: 60px auto;            /* 左右の真ん中に配置 */
+    max-width: 700px;             /* 横幅 */
+    min-height: 20px;             
+    display: block;               
+    text-align: center;           /* 全体を中央揃えに */
+    box-shadow: 0 6px 20px rgba(224, 164, 178, 0.25); 
+}
+
+.typing-main-row {
+    display: block;
+    text-align: center;
+    margin-bottom: 15px;          /* 下に追加する文章との間の隙間 */
+}
+
+#typing-text {
+    font-size: 24px;              
+    font-weight: bold;            
+    line-height: 2.0;             
+    color: #4a3b32;               
+    margin: 0;
+    display: inline-block;        
+    text-align: left;             
+    vertical-align: middle;
+}
+
+.typing-cursor {
+    font-size: 26px;              
+    color: #d15170;               
+    font-weight: bold;
+    animation: blink 0.8s infinite;
+    display: inline-block;
+    vertical-align: middle;
+    margin-left: 4px;
+}
+
+.typing-sub-text {
+    font-size: 16px !important;   /* メインより一回り小さく上品に */
+    color: #6b5649;               /* 少し柔らかめのブラウン */
+    line-height: 1.1;
+    margin: 0;
+    padding-top: 10px;
+    border-top: 1px dashed #fbc9d8; /* 🕒 メイン文章との間に線 */
+    display: inline-block;
+    max-width: 90%;               /* 枠からはみ出さないように */
+}
+
+/* --- 🌸 活動内容（①②③）のカード --- */
+.content-services {
+    margin: 60px auto;
+    max-width: 700px;             /* タイピングボックスと横幅を揃えて美しく */
+    padding: 0 10px;
+}
+
+.content-card {
+    background-color: #ffffff;    /* 優しい白背景 */
+    border-radius: 16px;          /* 丸みのある角 */
+    padding: 35px 30px;
+    margin-bottom: 35px;          /* カード同士の隙間 */
+    box-shadow: 0 8px 24px rgba(224, 164, 178, 0.15); 
+    display: flex;                /* 番号と文章を横並びにする */
+    align-items: flex-start;      /* 上揃え */
+    gap: 25px;                    /* 番号と文章の間の隙間 */
+    text-align: left;             /* 文章は左揃え */
+    transition: transform 0.3s ease;
+}
+
+.content-card:hover {
+    transform: translateY(-3px);  /* 触れたときにほんのり浮き上がる */
+}
+
+.card-number {
+    font-size: 36px;              
+    color: #d15170;               /* 濃いピンク */
+    margin: 0;
+    line-height: 1;
+    font-weight: bold;
+    font-feature-settings: "palt";/* 数字の余計な隙間を詰める */
+}
+
+.card-text {
+    flex: 1;
+}
+
+.card-text .card-lead {
+    font-size: 20px;
+    font-weight: bold;
+    color: #4a3b32;               
+    margin-top: 0;
+    margin-bottom: 12px;
+    line-height: 1.4;
+}
+
+.card-text p {
+    font-size: 16px !important;   
+    color: #6b5649;               /* 少し柔らかめのブラウン */
+    line-height: 1.7;
+    margin: 8px 0 0 0 !important; 
+}
+
+/* --- ☕ ②のカードの中身（お茶会のカップ観覧車アニメーション） --- */
+.card-text-with-cups {
+    display: flex;
+    align-items: center;          /* 縦方向の真ん中で揃える */
+    justify-content: flex-start;  /* 🎯 左寄せにして、文章とカップを近づけるベースを作る*/
+    width: 100%;
+    gap: 20px;                    /* 🎯 文章とカップの距離 */
+}
+
+/* 3つのカップを観覧車のように配置して回転させる外枠 */
+.cup-mikoshi-container {
+    position: relative;
+    width: 80px;                  /* 観覧車の直径のサイズに少し余裕を持たせる */
+    height: 80px;
+    min-width: 80px;              /* 枠が潰れないよう固定 */
+    display: block;
+    margin-left: 10px;            /* 文章からのちょっとした余白 */
+    animation: kanransha-rotate 12s linear infinite; /* 🎯 観覧車全体を時計回りに回転 */
+}
+
+/* 各カップの配置ベース（中心点に集める） */
+.cup-position-wrapper {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+}
+
+/* 🎪 各位置へずらす（中心からの距離をきれいに保つ） */
+.cup-pos-1 { transform: translate(-50%, -50%) translateY(-30px); }
+.cup-pos-2 { transform: translate(-50%, -50%) translate(26px, 15px); }
+.cup-pos-3 { transform: translate(-50%, -50%) translate(-26px, 15px); }
+
+/* カップ画像自体のスタイル */
+.mikoshi-cup {
+    width: 36px;                  /* 上品で見やすいサイズ */
+    height: auto;
+    object-fit: contain;
+    display: block;
+    transform-origin: center;
+    animation: cup-reverse-rotate 12s linear infinite; /* 🎯 常に真上を向くように逆回転 */
+}
+
+/* --- 🌸 ③のカードの中身（カップにお花が重なって単独回転する演出） --- */
+.card-text-with-flower {
+    display: flex;
+    align-items: center;          /* 縦方向の真ん中で揃える */
+    justify-content: flex-start;  /* 左寄せにして文章と画像を近づける */
+    width: 100%;
+    gap: 20px;                    /* 文章と画像エリアの間のすき間 */
+}
+
+/* カップとお花をぴったり重ねるためのベースの舞台枠 */
+.flower-animation-container {
+    position: relative;
+    width: 80px;                  
+    height: 80px;
+    min-width: 80px;              /* 枠が潰れないように固定 */
+    display: block;
+    margin-left: 10px;
+}
+
+/* ベースになるカップのスタイル */
+.center-cup {
+    width: 36px;                  /* カード2のカップとサイズを統一 */
+    height: auto;
+    position: absolute;
+    top: 50%;
+    left: 40%;                    /* 少し左に寄せてお花と重ねやすく */
+    transform: translate(-50%, -50%);
+    object-fit: contain;
+    z-index: 1;                   
+}
+
+/* お花を単独でその場回転させるための枠 */
+.orbit-flower-wrapper {
+    position: absolute;
+    width: 28px;                  
+    height: 28px;
+    top: 48%;                     /* カップの右下に重なるように位置を調整 */
+    left: 42px;                    
+    z-index: 2;                   /* お花をカップの手前に重ねる */
+    animation: hanafuda-rotate 6s linear infinite; /* 🎯 その場でくるくる時計回り */
+}
+
+/* お花画像自体のスタイル */
+.orbit-flower {
+    width: 100%;                  
+    height: auto;
+    display: block;
+}
+
+
+/* --- 🎯 3つの円を横一列に並べて文字を重ねるエリア --- */
+.circle-container {
+    display: flex;
+    justify-content: space-between; /* 3つを等間隔に美しく並べる */
+    gap: 20px;                      /* ボックス同士の隙間 */
+    margin: 60px 0;
+    padding: 0 10px;
+}
+
+.circle-item {
+    flex: 1;                        /* 3つの幅を均等にする */
+    display: flex;
+    flex-direction: column;         /* 上下に並べる */
+    align-items: center;            /* 真ん中寄せ */
+    position: relative;
+}
+
+.circle-image img {
+    width: 100%;                    /* 枠いっぱいに広げる */
+    max-width: 230px;               /* 円の最大サイズ */
+    height: auto;
+}
+
+.circle-text {
+    position: relative;
+    margin-top: -150px;             /* 画像の上へのめり込み具合 */
+    background-color: transparent;  /* 背景を完全に「透明」にします */
+    padding: 10px 0;                
+    border-radius: 0;               
+    box-shadow: none;               /* 白い四角の影を消します */
+    width: 70%;                     /* 文字の幅 */
+    z-index: 10;                    
+}
+
+.circle-text h3 {
+    margin: 0 0 8px 0;
+    font-size: 18px;
+    color: #d15170;                 /* 濃いピンク */
+}
+
+.circle-text p {
+    margin: 0;
+    font-size: 15px !important;     
+    line-height: 1.5;
+}
+
+/* --- 🎯 ツインブロック（横並びの2つの四角い枠） --- */
+.twin-block-container {
+    display: flex;            /* 🎯 2つのボックスを横並びにする魔法 */
+    justify-content: space-between;
+    gap: 30px;                /* ボックス同士の間の隙間 */
+    margin: 80px auto;        /* 上下にゆったりとした余白を */
+    max-width: 750px;         /* 画面に馴染む綺麗な横幅 */
+    padding: 0 10px;
+}
+
+.twin-block-item {
+    flex: 1;                  /* 2つの幅をきれいに50%ずつに均等化 */
+    position: relative;
+}
+
+.twin-block-inner {
+    background-color: #ffffff; /* 柔らかな白背景 */
+    border-radius: 20px;       /* ぷるんとした丸み */
+    padding: 25px 20px;
+    height: 100%;              /* 2つのボックスの縦の長さを自動で揃える */
+    display: flex;
+    align-items: center;       /* 文字を上下の真ん中に */
+    justify-content: center;
+    box-shadow: 0 10px 30px rgba(224, 164, 178, 0.12); /* 優しい影 */
+    border: 2px solid #fbc9d8; 
+    box-sizing: border-box;    /* 縦幅の計算を狂わせないためのお守り */
+    transition: transform 0.3s ease;
+}
+
+.twin-block-inner:hover {
+    transform: translateY(-4px); /* マウスが乗ったときに、少しだけふわっと浮き上がる */
+}
+
+.twin-block-inner h3 {
+    font-size: 16px;          /* 読みやすく品のある大きさ */
+    color: #4a3b32;           /* ココアブラウン */
+    line-height: 1.6;         /* 行間をゆったりさせて贅沢な空気感に */
+    margin: 0;
+    font-weight: bold;
+    text-align: center;       /* メッセージを中央揃えに */
+}
+
+/* --- 🎯 2つ目のタイピング演出ボックス（PCベース） --- */
+.typing-box-2 {
+    margin: 120px auto 80px;      /* 上下にゆったりとした余白を確保 */
+    max-width: 900px;             /* キャンドルがゆったり入る横幅 */
+    text-align: center;           /* 全体を中央寄せに */
+    display: block;
+}
+
+/* 文字と両脇のキャンドルを横一列に美しく並べるための魔法の枠 */
+.typing-main-container {
+    display: inline-flex;         /* 中身の要素の幅に合わせて横に並べる */
+    align-items: center;          /* 💡 2行になった文章の「縦の真ん中」にキャンドルを揃える */
+    justify-content: center;      /* 中央にギュッと集める */
+    gap: 40px;                    /* 🎯 文字とキャンドルの間のすき間 */
+    vertical-align: middle;
+}
+
+/* 取り込んだキャンドル画像（candle.png）のスタイル */
+.candle-side {
+    width: 100px;                  /* 💡 キャンドルの横幅 */
+    height: auto;                 /* 縦横比を崩さない */
+    object-fit: contain;
+    display: block;
+    align-self: center;
+}
+
+/* タイピング文字をまとめるエリア */
+.typing-main-row-2 {
+    display: inline-block;
+    text-align: center;           /* 2行になっても文字をしっかりセンターに */
+    position: relative;
+    vertical-align: middle;
+    width: auto;                  /* カッコの外に出したので、PCの幅は自動にします */
+}
+
+#typing-text-2 {
+    font-size: 24px;              /* 文字の大きさ */
+    font-weight: bold;            
+    line-height: 1.8;             /* 2行になったときの行間をゆったり心地よく */
+    color: #4a3b32;               /* 深みのあるココアブラウン */
+    margin: 0;
+    display: inline-block;        
+    text-align: center;           /* 🎯 これで2行とも完全に中央揃えになります */
+    white-space: pre-line;        /* JavaScript側の改行（\n）を画面に反映させる設定 */
+}
+
+/* 2つ目の縦棒（カーソル） */
+.typing-cursor-2 {
+    font-size: 26px;              
+    color: #d15170;               /* アクセントのピンク */
+    font-weight: bold;
+    animation: blink 0.8s infinite;
+    display: inline-block;
+    vertical-align: middle;
+    margin-left: 4px;
+}
+
+/* --- ✨ ツインサークル（2つの円を横一列に並べて文字を重ねるエリア） --- */
+.twin-circle-container {
+    display: flex;
+    justify-content: center;  /* 🎯 2つの円を中央寄りに美しく並べる */
+    gap: 60px;                /* 円と円の間の贅沢な隙間 */
+    margin: 80px auto;
+    max-width: 750px;         /* ツインブロックと横幅を揃えて美しく */
+    padding: 0 10px;
+}
+
+.twin-circle-item {
+    flex: 1;
+    max-width: 260px;         /* 3つの円のときより少しだけ大きくして存在感をアップ */
+    display: flex;
+    flex-direction: column;
+    align-items: center;      /* 真ん中寄せ */
+    position: relative;
+}
+
+.twin-circle-image img {
+    width: 100%;
+    height: auto;
+}
+
+.twin-circle-text {
+    position: relative;
+    margin-top: -145px;       /* 🎯 画像の上へのめり込み具合 */
+    background-color: transparent; 
+    padding: 10px 0;
+    width: 90%;                    
+    z-index: 10;
+}
+
+.twin-circle-text h3 {
+    margin: 0;
+    font-size: 15px;          
+    color: #4a3b32;           
+    line-height: 1.6;
+    font-weight: bold;
+    text-align: center;       
+}
+
+/* --- 🌸 創造のサイクル 締めくくりメッセージエリア --- */
+.closing-message-zone {
+    background-color: #ffffff;    /* 清らかな白背景 */
+    border: 1px solid #fbc9d8;    /* 繊細で細いピンクの線 */
+    border-radius: 16px;          /* 優しい丸み */
+    padding: 50px 30px;           /* 上下にゆったりとした余白 */
+    margin: 140px auto 40px;      /* 🕒 🎯 上の余白を広げ、下のボタンを近づける */
+    max-width: 800px;             
+    text-align: center;           
+    box-shadow: 0 8px 24px rgba(224, 164, 178, 0.1); 
+}
+
+.closing-message-zone h2 {
+    font-size: 22px;              /* 丁寧でいて、スッと目に入る大きさ */
+    color: #4a3b32;               /* 落ち着きのあるココアブラウン */
+    line-height: 1.8;             /* 行間をゆったりと贅沢に */
+    margin: 0;
+    font-weight: bold;
+}
+
+.pc-only {
+    display: block;
+}
+
+/* --- 🎯 申し込みボタン（アクションエリア） --- */
+.action-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 40px;            /* 🎯 締めくくりメッセージのすぐ下に綺麗に配置 */
+    margin-bottom: 80px;         /* ページの最下部との隙間 */
+}
+
+.main-button img {
+    max-width: 280px;
+    height: auto;
+    transition: transform 0.3s;
+}
+
+.main-button img:hover {
+    transform: scale(1.05);
+}
+
+/* --- 🧚‍♂️ スクロールについてくる妖精 --- */
+#scrolling-fairy {
+    position: fixed;         /* 画面に固定 */
+    bottom: 35%;             /* 画面の下から35%（少し上方）の位置 */
+    right: 5%;               /* 画面の右側5%の位置 */
+    width: 120px;            /* 妖精の大きさ */
+    z-index: 1000;           
+    cursor: pointer;         /* マウスを乗せたときに人差し指のマークにする */
+    text-decoration: none;   /* リンクの余計な下線を消すお守り */
+    transform-origin: center;
+    transition: transform 0.1s linear;
+    animation: fuwafuwa 3s ease-in-out infinite; /* ふわふわ魔法の発動 */
+}
+
+#scrolling-fairy img {
+    width: 100%;             
+    height: auto;
+}
+
+
+/* ==========================================
+   🌸 3. 背景を舞うお花のアニメーションステージ
+   ========================================== */
+.flower-background-stage {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 1;                   /* 重ね順の救出用設定 */
+    pointer-events: none;         /* クリックの邪魔をしない */
+    overflow: hidden;             
+}
+
+.bg-flower-step1,
+.bg-flower-step2,
+.bg-flower-step3 {
+    position: absolute;
+    width: 32px !important;       
+    height: auto !important;
+    display: block !important;
+    opacity: 0.8;            
+}
+
+.bg-flower-step1 {
+    top: 20%;
+    left: -50px;
+    animation: flow-left-to-right 12s ease-in-out infinite;
+}
+
+.bg-flower-step2 {
+    left: -50px;
+    top: 10%;
+    animation: flow-diagonal 14s ease-in-out infinite;
+}
+
+.bg-flower-step3 {
+    right: 150px;            
+    top: -50px;
+    animation: flow-snowball 10s linear infinite;
+}
+
+
+/* ==========================================
+   🎬 4. アニメーションの設計図（Keyframes）
+   ========================================== */
+
+/* 妖精のふわふわ */
+@keyframes fuwafuwa {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+/* タイピングカーソルの点滅 */
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+/* お花ステップ1：左から右 */
+@keyframes flow-left-to-right {
+    0% { left: -50px; transform: translateY(0) rotate(0deg); }
+    30% { transform: translateY(-30px) rotate(120deg); }
+    70% { transform: translateY(30px) rotate(240deg); }
+    100% { left: calc(100% + 50px); transform: translateY(0) rotate(360deg); }
+}
+
+/* お花ステップ2：斜め */
+@keyframes flow-diagonal {
+    0% { left: -50px; top: 10%; transform: rotate(0deg); }
+    100% { left: calc(100% + 50px); top: 80%; transform: rotate(360deg); }
+}
+
+/* お花ステップ3：スノーボール落下 */
+@keyframes flow-snowball {
+    0% { top: -50px; transform: rotate(0deg); }
+    30% { top: 30%; transform: rotate(90deg); }
+    40% { top: 40%; transform: rotate(450deg); }
+    50% { top: 50%; transform: rotate(810deg); }
+    100% { top: calc(100vh + 50px); transform: rotate(990deg); }
+}
+
+/* 🎡 外枠観覧車：時計回りに360度回転 */
+@keyframes kanransha-rotate {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* ☕ カップ画像：反時計回りに360度回転（これで常に真上を向く） */
+@keyframes cup-reverse-rotate {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(-360deg); }
+}
+
+/* 💮 お花その場回転アニメーションの設計図 */
+@keyframes hanafuda-rotate {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+
+/* ==========================================
+   🌸 申し込みボタン・スクロール：舞うお花のベース設定
+   ========================================== */
+#butterfly-stage {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none; 
+    z-index: 9999;        
+    overflow: hidden;
+}
+
+/* 💡 ケンカの原因だった古い animation 指定（flowerBurstAndFly等）を綺麗さっぱり消去しました！ */
+.flying-flower-particle {
+    position: absolute;
+    transform-origin: center center;
+    
+    /* 🎯 スマホ画面での基本サイズ（あえて少し大きめの50pxで、上品かつ見やすく！） */
+    width: 50px;  
+    height: auto;
+    opacity: 0;
+    z-index: 10000 !important;
+}
+
+
+/* ==========================================
+   📱 5. スマホ用の調整（レスポンシブデザイン）
+   ========================================== */
+@media (max-width: 600px) {
+    
+    /* 1つ目のタイピングボックス */
+    .typing-box {
+        padding: 25px 20px;
+        margin: 40px 15px;
+    }
+    
+    #typing-text {
+        font-size: 18px;          
+        text-align: center;       
+    }
+    
+    .typing-cursor {
+        font-size: 20px;
+    }
+    
+    .typing-sub-text {
+        font-size: 14px !important; 
+        padding-top: 8px;
+        line-height: 1.3;         
+        text-align: center;       
+    }
+
+    /* 3つの円の並び */
+    .circle-container {
+        flex-direction: column;   
+        gap: 80px;                
+    }
+    .circle-text {
+        margin-top: -170px;       
+    }
+
+    /* ①②③のカード共通スマホ対応 */
+    .content-card {
+        flex-direction: column;   
+        align-items: center;      
+        text-align: center;       
+        gap: 15px;
+        padding: 30px 20px;
+    }
+    .card-number {
+        font-size: 40px;          
+    }
+    .card-text .card-lead {
+        font-size: 18px;
+    }
+    .card-text p {
+        font-size: 15px !important;
+    }
+
+    /* ☕ ②お茶会カード専用スマホ対応 */
+    .card-text-with-cups {
+        flex-direction: column;   
+        text-align: center;
+        justify-content: center;
+        gap: 20px;
+    }
+    .cup-mikoshi-container {
+        margin: 10px auto 0;      
+    }
+    .mikoshi-cup {
+        width: 30px;              
+    }
+
+    /* 💮 ③お花カード専用スマホ対応 */
+    .card-text-with-flower {
+        flex-direction: column;   
+        text-align: center;
+        justify-content: center;
+        gap: 20px;
+    }
+    .flower-animation-container {
+        margin: 10px auto 0;      
+    }
+
+    /* 2つのブロック（ツインブロック） */
+    .twin-block-container {
+        flex-direction: column;   
+        gap: 25px;                
+        margin: 50px 15px;
+    }
+    .twin-block-inner {
+        padding: 35px 25px;       
+    }
+    .twin-block-inner h3 {
+        font-size: 16px;          
+    }
+
+    /* スマホ画面での2つ目タイピング調整 */
+    .typing-box-2 {
+        padding: 30px 15px;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .typing-main-container {
+        display: flex;
+        flex-direction: column; 
+        align-items: center;    
+        gap: 20px;              
+        position: relative;
+    }
+
+    .candle-side {
+        width: 45px !important; 
+        height: auto;
+        position: static !important; 
+        display: inline-block;
+        margin: 0 10px; 
+    }
+
+    .typing-main-row-2 {
+        width: 100%;
+        text-align: center;      
+        font-size: 1rem;         
+        line-height: 1.7;
+        word-break: break-all;   
+        padding: 0 10px;
+    }
+
+    /* 2つの円（ツインサークル） */
+    .twin-circle-container {
+        flex-direction: column;   
+        align-items: center;
+        gap: 60px;                
+        margin: 60px auto;
+    }
+    .twin-circle-text {
+        margin-top: -155px;       
+    }
+    .twin-circle-text h3 {
+        font-size: 16px;          
+    }
+
+    /* 締めくくりメッセージ */
+    .closing-message-zone {
+        margin: 80px 15px 30px;   
+        padding: 35px 20px;       
+    }
+    .closing-message-zone h2 {
+        font-size: 16px;          
+        line-height: 1.6;
+    }
+    .pc-only {
+        display: inline;
+    }
+
+    /* 申し込みボタン */
+    .action-section {
+        margin-top: 30px;         
+        margin-bottom: 50px;
+    }
+} /* スマホ用の部屋閉じ */
+
+
+/* ==========================================
+   💻 6. PC画面専用の調整（横幅769px以上の時）
+   ========================================== */
+@media screen and (min-width: 769px) {
+
+    /* ① 2つ目のタイピング文字の横幅 */
+    .typing-main-row-2 {
+        max-width: 580px !important; 
+        width: 100% !important;
+        display: inline-block !important;
+        white-space: normal !important;
+        word-break: keep-all !important; 
+    }
+
+    /* ② 🎯 PC画面用には、お花のサイズをしっかり「75px」にして、余白に美しく映えるように */
+    .flying-flower-particle {
+        width: 75px !important;       
+        height: auto !important;
+    }
+}
